@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA Inter Study Progress</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f4f8;color:#172033}
+header{background:#142b50;color:white;padding:22px}
+header h2{margin:0}
+header p{margin-bottom:0;color:#cbd5e1}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:white;padding:17px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px #0000000d}
+h3{margin-top:0}
+.stat{display:flex;justify-content:space-between;gap:10px}
+.stat div{flex:1;background:#edf3ff;padding:13px;border-radius:10px}
+.number{font-size:24px;font-weight:bold;color:#2456a6}
+button{background:#2456a6;color:white;border:0;padding:11px 15px;border-radius:8px;margin-top:8px}
+input,select{width:100%;padding:11px;margin:7px 0;border:1px solid #ccd3df;border-radius:8px}
+.progress{height:10px;background:#e5e7eb;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:#2874d0;width:0%}
+.subject{margin:14px 0}
+.subject-top{display:flex;justify-content:space-between}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h2>CA Inter Study Progress</h2>
+<p>Your journey to CA Intermediate AIR 1–10</p>
+</header>
+<main>
+<div class="card">
+<h3>Dashboard</h3>
+<div class="stat">
+<div><small>Study Hours</small><div class="number" id="hours">0</div></div>
+<div><small>Topics Completed</small><div class="number" id="topics">0</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Daily Study Tracker</h3>
+<input id="subject" placeholder="Subject name">
+<input id="topic" placeholder="Topic studied">
+<input id="duration" type="number" placeholder="Study hours">
+<button onclick="addStudy()">Save Study</button>
+</div>
+
+<div class="card">
+<h3>Subject Progress</h3>
+<div id="subjects"></div>
+</div>
+
+<div class="card">
+<h3>Study History</h3>
+<div id="history">No study records yet.</div>
+</div>
+</main>
+<script>
+let records=JSON.parse(localStorage.getItem("caRecords")||"[]");
+const subjects=["Advanced Accounting","Corporate and Other Laws","Taxation","Cost and Management Accounting","Auditing and Ethics","Financial Management and Strategic Management"];
+
+function addStudy(){
+let s=document.getElementById("subject").value.trim();
+let t=document.getElementById("topic").value.trim();
+let h=Number(document.getElementById("duration").value);
+if(!s||!t||h<=0){alert("Enter all details correctly");return;}
+records.push({s,t,h,date:new Date().toLocaleDateString()});
+localStorage.setItem("caRecords",JSON.stringify(records));
+document.getElementById("subject").value="";
+document.getElementById("topic").value="";
+document.getElementById("duration").value="";
+render();
+}
+function render(){
+let hours=records.reduce((a,b)=>a+b.h,0);
+document.getElementById("hours").textContent=hours;
+document.getElementById("topics").textContent=records.length;
+document.getElementById("subjects").innerHTML=subjects.map(s=>{
+let count=records.filter(r=>r.s.toLowerCase()===s.toLowerCase()).length;
+return `<div class="subject"><div class="subject-top"><b>${s}</b><small>${count} topics</small></div><div class="progress"><div class="bar" style="width:${Math.min(count*10,100)}%"></div></div></div>`;
+}).join("");
+document.getElementById("history").innerHTML=records.length?records.slice().reverse().map(r=>`<p><b>${r.s}</b><br>${r.t} — ${r.h} hours<br><small>${r.date}</small></p>`).join(""):"No study records yet.";
+}
+render();
+</script>
+</body>
+</html>
