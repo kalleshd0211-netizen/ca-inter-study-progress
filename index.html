@@ -3,257 +3,372 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
 <title>CA Inter Study Progress</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#17233c}
-header{background:#142b50;color:white;padding:24px 18px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:24px}
-header p{color:#c9d7ec;margin-bottom:0}
-main{padding:16px;max-width:700px;margin:auto}
-.card{background:white;padding:17px;border-radius:15px;margin:13px 0;box-shadow:0 3px 12px #152b5010}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#edf3ff;padding:15px;border-radius:12px}
-.stat strong{font-size:25px;color:#174b91;display:block;margin-top:8px}
+body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
+header{background:#111c30;padding:20px 16px;position:sticky;top:0;z-index:5;border-bottom:1px solid #263449}
+h1{font-size:21px;margin:0 0 6px}
 h2{font-size:19px}
-h3{font-size:16px;margin:5px 0}
-.progress{height:9px;background:#e6eaf1;border-radius:10px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:#2878d0;width:0%}
-button{background:#174b91;color:white;border:0;padding:11px 15px;border-radius:9px;cursor:pointer}
-button.secondary{background:#e9eff9;color:#174b91}
-input,select{padding:11px;border:1px solid #d5dce8;border-radius:8px;width:100%;margin:6px 0;font-size:15px}
-.subject{border-bottom:1px solid #edf0f5;padding:12px 0}
-.subject:last-child{border:0}
-.subject small{color:#69758a}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chapter{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #eee}
-.chapter input{width:19px;margin:0}
-.chapter span{flex:1}
-nav{display:flex;gap:7px;overflow:auto;margin:15px 0}
-nav button{white-space:nowrap}
+small,.muted{color:#9eacc0}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#111c30}
+nav button{white-space:nowrap;background:#263449;color:white;border:0;padding:11px 14px;border-radius:9px}
+nav button.active{background:#2563eb}
+main{padding:15px;max-width:850px;margin:auto}
+.card{background:#172338;border:1px solid #293a52;border-radius:13px;padding:16px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#202f47;padding:15px;border-radius:12px}
+.stat strong{font-size:23px;display:block;margin-top:7px}
+.progress{height:9px;background:#34445c;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#22c55e;width:0}
+button{cursor:pointer}
+input,select,textarea{background:#0e192b;color:white;border:1px solid #40516a;border-radius:8px;padding:11px;width:100%;margin:6px 0}
+input[type=checkbox]{width:auto;accent-color:#22c55e;transform:scale(1.2)}
+.action{background:#2563eb;color:white;border:0;padding:12px;border-radius:8px;margin:5px 0}
+.secondary{background:#334155;color:white;border:0;padding:10px;border-radius:8px}
+.subject{padding:12px 0;border-bottom:1px solid #34445c}
+.topic{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #293a52}
+.topic label{flex:1;font-size:14px}
+.badge{color:#86efac;font-size:12px}
 .hidden{display:none}
-footer{text-align:center;color:#778197;padding:20px;font-size:12px}
+h3{font-size:16px}
+footer{text-align:center;color:#8292aa;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h1>CA Inter Study Progress</h1>
-<p>Your journey towards CA Intermediate September 2027</p>
+<h1>🎓 CA INTER STUDY PROGRESS</h1>
+<small>September 2027 | Target: AIR 1–10</small>
 </header>
 
-<main>
-<section id="dashboard">
-<div class="card">
-<h2>Welcome, Future CA!</h2>
-<p>Small daily improvements create extraordinary results.</p>
-<div class="stats">
-<div class="stat">Overall progress<strong id="overall">0%</strong></div>
-<div class="stat">Chapters completed<strong id="completed">0</strong></div>
-<div class="stat">Total chapters<strong id="total">0</strong></div>
-<div class="stat">Study days logged<strong id="days">0</strong></div>
-</div>
-<div class="progress"><div id="overallbar"></div></div>
-</div>
-
-<div class="card">
-<h2>Today's Study</h2>
-<input type="date" id="studyDate">
-<input type="number" id="hours" min="0" max="24" step="0.5" placeholder="Study hours">
-<input type="text" id="studyNote" placeholder="What did you study today?">
-<button onclick="saveStudy()">Save Study</button>
-<p id="studyMessage"></p>
-</div>
-
-<div class="card">
-<h2>My Daily Target</h2>
-<p>Self-study target: 4 hours per day</p>
-<div class="progress"><div id="dailybar"></div></div>
-<p id="dailyText">0 / 4 hours completed</p>
-</div>
-</section>
-
 <nav>
-<button onclick="show('dashboard')">Dashboard</button>
-<button onclick="show('subjects')">Subjects</button>
-<button onclick="show('tracker')">Study Log</button>
+<button class="active" onclick="show('home',this)">Dashboard</button>
+<button onclick="show('syllabus',this)">Subjects</button>
+<button onclick="show('daily',this)">Daily Study</button>
+<button onclick="show('revision',this)">Revision</button>
+<button onclick="show('tests',this)">Mock Tests</button>
 </nav>
 
-<section id="subjects" class="hidden">
+<main>
+<section id="home">
 <div class="card">
-<h2>Group I</h2>
-<div id="group1"></div>
+<h2>🏆 Your CA Journey</h2>
+<p class="muted">September 2027 • Both Groups</p>
+<div class="grid">
+<div class="stat">Syllabus completed<strong id="overall">0%</strong></div>
+<div class="stat">Study hours<strong id="hours">0</strong></div>
+<div class="stat">Topics completed<strong id="completed">0</strong></div>
+<div class="stat">Mock tests<strong id="testcount">0</strong></div>
+</div>
+<div class="progress"><div id="mainbar"></div></div>
 </div>
 <div class="card">
-<h2>Group II</h2>
-<div id="group2"></div>
+<h3>📚 Subject-wise Progress</h3>
+<div id="subjectProgress"></div>
+</div>
+<div class="card">
+<h3>🎯 Your Target</h3>
+<p>CA Intermediate September 2027</p>
+<strong>AIR 1–10</strong>
+<p class="muted">Consistency • Concept clarity • Practice • Revision</p>
 </div>
 </section>
 
-<section id="tracker" class="hidden">
+<section id="syllabus" class="hidden">
+<h2>📚 Complete Syllabus Tracker</h2>
+<p class="muted">Tick each topic when you complete it.</p>
+<div id="subjects"></div>
+</section>
+
+<section id="daily" class="hidden">
+<h2>⏱️ Daily Study Tracker</h2>
 <div class="card">
-<h2>Study History</h2>
-<div id="history"></div>
+<label>Date</label>
+<input type="date" id="studyDate">
+<label>Subject</label>
+<select id="studySubject"></select>
+<label>Effective study hours</label>
+<input type="number" id="studyHours" min="0" max="24" step="0.5" placeholder="Example: 2.5">
+<label>What did you study today?</label>
+<textarea id="studyNotes" rows="3" placeholder="Enter today's topics and learning..."></textarea>
+<button class="action" onclick="saveStudy()">Save Study Record</button>
+</div>
+<div class="card">
+<h3>Study History</h3>
+<div id="studyHistory"></div>
 </div>
 </section>
 
-<section id="chapterPage" class="hidden">
-<div class="card">
-<div class="row">
-<h2 id="subjectTitle">Subject</h2>
-<button class="secondary" onclick="show('subjects')">Back</button>
-</div>
-<div class="progress"><div id="subjectBar"></div></div>
-<p id="subjectProgress"></p>
-<h3>My Chapters</h3>
-<div id="chapterList"></div>
-<hr>
-<h3>Add a Chapter</h3>
-<input id="newChapter" placeholder="Enter chapter name">
-<button onclick="addChapter()">Add Chapter</button>
-</div>
+<section id="revision" class="hidden">
+<h2>🔄 Revision Tracker</h2>
+<p class="muted">Track your first, second and third revisions topic-wise.</p>
+<div id="revisionList"></div>
 </section>
 
-<footer>CA Inter Study Progress | Keep learning. Keep progressing.</footer>
+<section id="tests" class="hidden">
+<h2>📝 Mock Test Performance</h2>
+<div class="card">
+<label>Subject</label>
+<select id="testSubject"></select>
+<label>Test name</label>
+<input id="testName" placeholder="Example: Chapter test 1">
+<label>Marks obtained</label>
+<input id="testMarks" type="number" min="0" placeholder="Marks obtained">
+<label>Maximum marks</label>
+<input id="maxMarks" type="number" min="1" placeholder="Maximum marks">
+<label>Date</label>
+<input type="date" id="testDate">
+<button class="action" onclick="saveTest()">Save Test Result</button>
+</div>
+<div class="card">
+<h3>Performance History</h3>
+<div id="testHistory"></div>
+</div>
+</section>
 </main>
 
-<script>
-const subjects=[
-{id:1,name:"Advanced Accounting",group:1},
-{id:2,name:"Corporate and Other Laws",group:1},
-{id:3,name:"Taxation",group:1},
-{id:4,name:"Cost and Management Accounting",group:2},
-{id:5,name:"Auditing and Ethics",group:2},
-{id:6,name:"Financial Management and Strategic Management",group:2}
-];
+<footer>CA INTER STUDY PROGRESS • Your journey to AIR 1–10</footer>
 
-let chapters=JSON.parse(localStorage.getItem("ca_chapters")||"{}");
-let logs=JSON.parse(localStorage.getItem("ca_logs")||"{}");
-let currentSubject=null;
+<script>
+const data = {
+"Advanced Accounting (Group I)": [
+"Introduction to Accounting Standards",
+"Framework for Preparation and Presentation of Financial Statements",
+"Applicability of Accounting Standards",
+"Presentation and Disclosure Based Accounting Standards",
+"Assets Based Accounting Standards",
+"Liabilities Based Accounting Standards",
+"Items Impacting Financial Statements",
+"Revenue Based Accounting Standards",
+"Other Accounting Standards",
+"Accounting Standards for Consolidated Financial Statements",
+"Company Financial Statements",
+"Cash Flow Statements",
+"Buyback of Securities",
+"Amalgamation of Companies",
+"Internal Reconstruction",
+"Branch Accounts"
+],
+"Corporate and Other Laws (Group I)": [
+"Preliminary",
+"Incorporation of Company and Matters Incidental Thereto",
+"Prospectus and Allotment of Securities",
+"Share Capital and Debentures",
+"Acceptance of Deposits by Companies",
+"Registration of Charges",
+"Management and Administration",
+"Declaration and Payment of Dividend",
+"Accounts of Companies",
+"Audit and Auditors",
+"Companies Incorporated Outside India",
+"The Limited Liability Partnership Act",
+"General Clauses Act",
+"Interpretation of Statutes"
+],
+"Taxation (Group I)": [
+"Basic Concepts",
+"Residence and Scope of Total Income",
+"Incomes Which Do Not Form Part of Total Income",
+"Income Under the Head Salaries",
+"Income from House Property",
+"Profits and Gains of Business or Profession",
+"Capital Gains",
+"Income from Other Sources",
+"Clubbing of Income",
+"Set-off and Carry Forward of Losses",
+"Deductions from Gross Total Income",
+"Advance Tax, TDS and TCS",
+"Return of Income",
+"Tax Liability and Computation",
+"GST: Supply",
+"GST: Charge of GST",
+"GST: Exemptions",
+"GST: Time and Value of Supply",
+"GST: Input Tax Credit",
+"GST: Registration",
+"GST: Tax Invoice and E-Way Bill",
+"GST: Payment of Tax",
+"GST: Returns"
+],
+"Cost and Management Accounting (Group II)": [
+"Introduction to Cost and Management Accounting",
+"Material Cost",
+"Employee Cost",
+"Overheads",
+"Activity Based Costing",
+"Cost Sheet",
+"Cost Accounting Systems",
+"Unit and Batch Costing",
+"Job Costing",
+"Process and Operation Costing",
+"Joint Products and By-products",
+"Service Costing",
+"Standard Costing",
+"Marginal Costing",
+"Budget and Budgetary Control"
+],
+"Auditing and Ethics (Group II)": [
+"Nature, Objective and Scope of Audit",
+"Audit Strategy, Audit Planning and Audit Programme",
+"Risk Assessment and Internal Control",
+"Audit Evidence",
+"Audit of Items of Financial Statements",
+"Audit Documentation",
+"Completion and Review",
+"Audit Report",
+"Special Features of Audit of Different Entities",
+"Audit of Banks",
+"Ethics and Terms of Audit Engagements"
+],
+"Financial Management and Strategic Management (Group II)": [
+"Scope and Objectives of Financial Management",
+"Types of Financing",
+"Financial Analysis and Planning",
+"Cost of Capital",
+"Financing Decisions",
+"Capital Investment and Dividend Decisions",
+"Management of Working Capital",
+"Introduction to Strategic Management",
+"Strategic Analysis: External Environment",
+"Strategic Analysis: Internal Environment",
+"Strategic Choices",
+"Strategy Implementation and Evaluation"
+]
+};
+
+let state = JSON.parse(localStorage.getItem("caInterData") || "{}");
+state.done ||= {};
+state.revisions ||= {};
+state.studies ||= [];
+state.tests ||= [];
 
 function save(){
-localStorage.setItem("ca_chapters",JSON.stringify(chapters));
-localStorage.setItem("ca_logs",JSON.stringify(logs));
+ localStorage.setItem("caInterData",JSON.stringify(state));
+ updateDashboard();
 }
 
-function show(id){
-["dashboard","subjects","tracker","chapterPage"].forEach(x=>
-document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-if(id==="subjects")renderSubjects();
-if(id==="tracker")renderHistory();
-updateDashboard();
+function show(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ if(id==="daily") renderStudies();
+ if(id==="revision") renderRevisions();
+ if(id==="tests") renderTests();
 }
 
-function renderSubjects(){
-[1,2].forEach(group=>{
-let target=document.getElementById("group"+group);
-target.innerHTML="";
-subjects.filter(s=>s.group===group).forEach(s=>{
-let list=chapters[s.id]||[];
-let done=list.filter(c=>c.done).length;
-let percent=list.length?Math.round(done/list.length*100):0;
-target.innerHTML+=`
-<div class="subject">
-<div class="row">
-<strong>${s.name}</strong>
-<strong>${percent}%</strong>
-</div>
-<small>${done} / ${list.length} chapters completed</small>
-<div class="progress"><div style="width:${percent}%"></div></div>
-<button onclick="openSubject(${s.id})">Open Chapters</button>
-</div>`;
-});
-});
-}
-
-function openSubject(id){
-currentSubject=id;
-let s=subjects.find(x=>x.id===id);
-document.getElementById("subjectTitle").textContent=s.name;
-show("chapterPage");
-renderChapters();
-}
-
-function renderChapters(){
-let list=chapters[currentSubject]||[];
-let done=list.filter(c=>c.done).length;
-let percent=list.length?Math.round(done/list.length*100):0;
-document.getElementById("subjectBar").style.width=percent+"%";
-document.getElementById("subjectProgress").textContent=
-done+" of "+list.length+" chapters completed ("+percent+"%)";
-document.getElementById("chapterList").innerHTML=
-list.map((c,i)=>`
-<div class="chapter">
-<input type="checkbox" ${c.done?"checked":""} onchange="toggleChapter(${i},this.checked)">
-<span style="${c.done?'text-decoration:line-through;color:gray':''}">${escapeHTML(c.name)}</span>
-<button class="secondary" onclick="deleteChapter(${i})">Delete</button>
-</div>`).join("")||"No chapters added yet.";
-}
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function addChapter(){
-let name=document.getElementById("newChapter").value.trim();
-if(!name)return;
-if(!chapters[currentSubject])chapters[currentSubject]=[];
-chapters[currentSubject].push({name,done:false});
-document.getElementById("newChapter").value="";
-save();renderChapters();updateDashboard();
-}
-
-function toggleChapter(i,value){
-chapters[currentSubject][i].done=value;
-save();renderChapters();updateDashboard();
-}
-
-function deleteChapter(i){
-if(!confirm("Delete this chapter?"))return;
-chapters[currentSubject].splice(i,1);
-save();renderChapters();updateDashboard();
-}
-
-function saveStudy(){
-let date=document.getElementById("studyDate").value;
-let hours=Number(document.getElementById("hours").value);
-let note=document.getElementById("studyNote").value.trim();
-if(!date||!Number.isFinite(hours)||hours<0||hours>24){
-alert("Enter a valid date and study hours.");return;
-}
-logs[date]={hours,note};
-save();
-document.getElementById("studyMessage").textContent="Study record saved!";
-updateDashboard();
+function allTopics(){
+ return Object.entries(data).flatMap(([subject,topics])=>topics.map((topic,i)=>({subject,topic,key:subject+"_"+i})));
 }
 
 function updateDashboard(){
-let all=Object.values(chapters).flat();
-let done=all.filter(c=>c.done).length;
-let total=all.length;
-let percent=total?Math.round(done/total*100):0;
-document.getElementById("overall").textContent=percent+"%";
-document.getElementById("completed").textContent=done;
-document.getElementById("total").textContent=total;
-document.getElementById("overallbar").style.width=percent+"%";
-document.getElementById("days").textContent=Object.keys(logs).length;
-
-let today=new Date().toLocaleDateString("en-CA");
-document.getElementById("studyDate").value=today;
-let hours=logs[today]?.hours||0;
-document.getElementById("hours").value=hours||"";
-document.getElementById("studyNote").value=logs[today]?.note||"";
-document.getElementById("dailybar").style.width=Math.min(hours/4*100,100)+"%";
-document.getElementById("dailyText").textContent=hours+" / 4 hours completed";
+ const all=allTopics();
+ const completed=all.filter(t=>state.done[t.key]).length;
+ const percent=Math.round(completed/all.length*100);
+ document.getElementById("overall").textContent=percent+"%";
+ document.getElementById("completed").textContent=completed;
+ document.getElementById("mainbar").style.width=percent+"%";
+ document.getElementById("hours").textContent=state.studies.reduce((a,b)=>a+Number(b.hours),0).toFixed(1);
+ document.getElementById("testcount").textContent=state.tests.length;
+ document.getElementById("subjectProgress").innerHTML=Object.entries(data).map(([s,topics])=>{
+ let n=topics.filter((t,i)=>state.done[s+"_"+i]).length;
+ return `<div class="subject"><b>${s}</b><span style="float:right">${n}/${topics.length}</span><div class="progress"><div style="width:${n/topics.length*100}%"></div></div></div>`;
+ }).join("");
 }
 
-function renderHistory(){
-let entries=Object.entries(logs).sort((a,b)=>b[0].localeCompare(a[0]));
-document.getElementById("history").innerHTML=entries.map(([date,data])=>
-`<div class="subject"><strong>${date}</strong><p>${data.hours} study hours</p><small>${escapeHTML(data.note||"No notes")}</small></div>`
-).join("")||"No study records yet.";
+function renderSubjects(){
+ document.getElementById("subjects").innerHTML=Object.entries(data).map(([s,topics])=>{
+ let n=topics.filter((t,i)=>state.done[s+"_"+i]).length;
+ return `<div class="card"><h3>${s}</h3><p class="muted">${n} of ${topics.length} completed</p>${topics.map((t,i)=>{
+ let key=s+"_"+i;
+ return `<div class="topic"><input type="checkbox" ${state.done[key]?"checked":""} onchange="toggleTopic('${key}',this.checked)"><label>${t}</label><span class="badge">${state.done[key]?"Done":""}</span></div>`;
+ }).join("")}</div>`;
+ }).join("");
 }
 
+function toggleTopic(key,value){
+ state.done[key]=value;
+ save();
+ renderSubjects();
+}
+
+function renderSelects(){
+ let options=Object.keys(data).map(s=>`<option>${s}</option>`).join("");
+ document.getElementById("studySubject").innerHTML=options;
+ document.getElementById("testSubject").innerHTML=options;
+}
+
+function saveStudy(){
+ let hours=Number(document.getElementById("studyHours").value);
+ let date=document.getElementById("studyDate").value;
+ if(!date||!Number.isFinite(hours)||hours<=0||hours>24){
+ alert("Enter a valid date and study hours.");
+ return;
+ }
+ state.studies.push({
+ date,subject:document.getElementById("studySubject").value,
+ hours,notes:document.getElementById("studyNotes").value
+ });
+ save();
+ document.getElementById("studyHours").value="";
+ document.getElementById("studyNotes").value="";
+ renderStudies();
+ alert("Study record saved!");
+}
+
+function renderStudies(){
+ document.getElementById("studyHistory").innerHTML=state.studies.length?
+ [...state.studies].reverse().map(x=>`<div class="subject"><b>${x.date}</b> • ${x.subject}<p>${x.hours} hours</p><small>${escapeHTML(x.notes)}</small></div>`).join(""):"No study records yet.";
+}
+
+function renderRevisions(){
+ document.getElementById("revisionList").innerHTML=allTopics().map(t=>{
+ let r=state.revisions[t.key]||[];
+ return `<div class="card"><b>${t.topic}</b><p class="muted">${t.subject}</p>${[1,2,3].map(n=>`<label style="display:inline-block;margin:9px"><input type="checkbox" ${r.includes(n)?"checked":""} onchange="toggleRevision('${t.key}',${n},this.checked)"> Revision ${n}</label>`).join("")}</div>`;
+ }).join("");
+}
+
+function toggleRevision(key,n,value){
+ let r=state.revisions[key]||[];
+ state.revisions[key]=value?[...new Set([...r,n])]:r.filter(x=>x!==n);
+ save();
+}
+
+function saveTest(){
+ let marks=Number(document.getElementById("testMarks").value);
+ let max=Number(document.getElementById("maxMarks").value);
+ let date=document.getElementById("testDate").value;
+ if(!date||!Number.isFinite(marks)||!Number.isFinite(max)||max<=0||marks<0||marks>max){
+ alert("Enter valid marks and date.");
+ return;
+ }
+ state.tests.push({
+ subject:document.getElementById("testSubject").value,
+ name:document.getElementById("testName").value||"Mock Test",
+ marks,max,date
+ });
+ save();
+ renderTests();
+ document.getElementById("testMarks").value="";
+ document.getElementById("maxMarks").value="";
+ document.getElementById("testName").value="";
+ alert("Test result saved!");
+}
+
+function renderTests(){
+ document.getElementById("testHistory").innerHTML=state.tests.length?
+ [...state.tests].reverse().map(t=>`<div class="subject"><b>${escapeHTML(t.name)}</b><p>${t.subject}</p><strong>${t.marks}/${t.max} (${(t.marks/t.max*100).toFixed(1)}%)</strong><p class="muted">${t.date}</p></div>`).join(""):"No mock tests recorded yet.";
+}
+
+function escapeHTML(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+renderSelects();
+document.getElementById("studyDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("testDate").value=new Date().toISOString().slice(0,10);
+renderSubjects();
 updateDashboard();
 </script>
 </body>
