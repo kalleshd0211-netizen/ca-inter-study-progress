@@ -6,84 +6,255 @@
 <title>CA Inter Study Progress</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f4f8;color:#172033}
-header{background:#142b50;color:white;padding:22px}
-header h2{margin:0}
-header p{margin-bottom:0;color:#cbd5e1}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:white;padding:17px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px #0000000d}
-h3{margin-top:0}
-.stat{display:flex;justify-content:space-between;gap:10px}
-.stat div{flex:1;background:#edf3ff;padding:13px;border-radius:10px}
-.number{font-size:24px;font-weight:bold;color:#2456a6}
-button{background:#2456a6;color:white;border:0;padding:11px 15px;border-radius:8px;margin-top:8px}
-input,select{width:100%;padding:11px;margin:7px 0;border:1px solid #ccd3df;border-radius:8px}
-.progress{height:10px;background:#e5e7eb;border-radius:10px;overflow:hidden}
-.bar{height:100%;background:#2874d0;width:0%}
-.subject{margin:14px 0}
-.subject-top{display:flex;justify-content:space-between}
-small{color:#64748b}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#17233c}
+header{background:#142b50;color:white;padding:24px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:24px}
+header p{color:#c9d7ec;margin-bottom:0}
+main{padding:16px;max-width:700px;margin:auto}
+.card{background:white;padding:17px;border-radius:15px;margin:13px 0;box-shadow:0 3px 12px #152b5010}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#edf3ff;padding:15px;border-radius:12px}
+.stat strong{font-size:25px;color:#174b91;display:block;margin-top:8px}
+h2{font-size:19px}
+h3{font-size:16px;margin:5px 0}
+.progress{height:9px;background:#e6eaf1;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#2878d0;width:0%}
+button{background:#174b91;color:white;border:0;padding:11px 15px;border-radius:9px;cursor:pointer}
+button.secondary{background:#e9eff9;color:#174b91}
+input,select{padding:11px;border:1px solid #d5dce8;border-radius:8px;width:100%;margin:6px 0;font-size:15px}
+.subject{border-bottom:1px solid #edf0f5;padding:12px 0}
+.subject:last-child{border:0}
+.subject small{color:#69758a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chapter{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #eee}
+.chapter input{width:19px;margin:0}
+.chapter span{flex:1}
+nav{display:flex;gap:7px;overflow:auto;margin:15px 0}
+nav button{white-space:nowrap}
+.hidden{display:none}
+footer{text-align:center;color:#778197;padding:20px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h2>CA Inter Study Progress</h2>
-<p>Your journey to CA Intermediate AIR 1–10</p>
+<h1>CA Inter Study Progress</h1>
+<p>Your journey towards CA Intermediate September 2027</p>
 </header>
+
 <main>
+<section id="dashboard">
 <div class="card">
-<h3>Dashboard</h3>
-<div class="stat">
-<div><small>Study Hours</small><div class="number" id="hours">0</div></div>
-<div><small>Topics Completed</small><div class="number" id="topics">0</div></div>
+<h2>Welcome, Future CA!</h2>
+<p>Small daily improvements create extraordinary results.</p>
+<div class="stats">
+<div class="stat">Overall progress<strong id="overall">0%</strong></div>
+<div class="stat">Chapters completed<strong id="completed">0</strong></div>
+<div class="stat">Total chapters<strong id="total">0</strong></div>
+<div class="stat">Study days logged<strong id="days">0</strong></div>
 </div>
+<div class="progress"><div id="overallbar"></div></div>
 </div>
 
 <div class="card">
-<h3>Daily Study Tracker</h3>
-<input id="subject" placeholder="Subject name">
-<input id="topic" placeholder="Topic studied">
-<input id="duration" type="number" placeholder="Study hours">
-<button onclick="addStudy()">Save Study</button>
+<h2>Today's Study</h2>
+<input type="date" id="studyDate">
+<input type="number" id="hours" min="0" max="24" step="0.5" placeholder="Study hours">
+<input type="text" id="studyNote" placeholder="What did you study today?">
+<button onclick="saveStudy()">Save Study</button>
+<p id="studyMessage"></p>
 </div>
 
 <div class="card">
-<h3>Subject Progress</h3>
-<div id="subjects"></div>
+<h2>My Daily Target</h2>
+<p>Self-study target: 4 hours per day</p>
+<div class="progress"><div id="dailybar"></div></div>
+<p id="dailyText">0 / 4 hours completed</p>
 </div>
+</section>
 
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('subjects')">Subjects</button>
+<button onclick="show('tracker')">Study Log</button>
+</nav>
+
+<section id="subjects" class="hidden">
 <div class="card">
-<h3>Study History</h3>
-<div id="history">No study records yet.</div>
+<h2>Group I</h2>
+<div id="group1"></div>
 </div>
+<div class="card">
+<h2>Group II</h2>
+<div id="group2"></div>
+</div>
+</section>
+
+<section id="tracker" class="hidden">
+<div class="card">
+<h2>Study History</h2>
+<div id="history"></div>
+</div>
+</section>
+
+<section id="chapterPage" class="hidden">
+<div class="card">
+<div class="row">
+<h2 id="subjectTitle">Subject</h2>
+<button class="secondary" onclick="show('subjects')">Back</button>
+</div>
+<div class="progress"><div id="subjectBar"></div></div>
+<p id="subjectProgress"></p>
+<h3>My Chapters</h3>
+<div id="chapterList"></div>
+<hr>
+<h3>Add a Chapter</h3>
+<input id="newChapter" placeholder="Enter chapter name">
+<button onclick="addChapter()">Add Chapter</button>
+</div>
+</section>
+
+<footer>CA Inter Study Progress | Keep learning. Keep progressing.</footer>
 </main>
-<script>
-let records=JSON.parse(localStorage.getItem("caRecords")||"[]");
-const subjects=["Advanced Accounting","Corporate and Other Laws","Taxation","Cost and Management Accounting","Auditing and Ethics","Financial Management and Strategic Management"];
 
-function addStudy(){
-let s=document.getElementById("subject").value.trim();
-let t=document.getElementById("topic").value.trim();
-let h=Number(document.getElementById("duration").value);
-if(!s||!t||h<=0){alert("Enter all details correctly");return;}
-records.push({s,t,h,date:new Date().toLocaleDateString()});
-localStorage.setItem("caRecords",JSON.stringify(records));
-document.getElementById("subject").value="";
-document.getElementById("topic").value="";
-document.getElementById("duration").value="";
-render();
+<script>
+const subjects=[
+{id:1,name:"Advanced Accounting",group:1},
+{id:2,name:"Corporate and Other Laws",group:1},
+{id:3,name:"Taxation",group:1},
+{id:4,name:"Cost and Management Accounting",group:2},
+{id:5,name:"Auditing and Ethics",group:2},
+{id:6,name:"Financial Management and Strategic Management",group:2}
+];
+
+let chapters=JSON.parse(localStorage.getItem("ca_chapters")||"{}");
+let logs=JSON.parse(localStorage.getItem("ca_logs")||"{}");
+let currentSubject=null;
+
+function save(){
+localStorage.setItem("ca_chapters",JSON.stringify(chapters));
+localStorage.setItem("ca_logs",JSON.stringify(logs));
 }
-function render(){
-let hours=records.reduce((a,b)=>a+b.h,0);
-document.getElementById("hours").textContent=hours;
-document.getElementById("topics").textContent=records.length;
-document.getElementById("subjects").innerHTML=subjects.map(s=>{
-let count=records.filter(r=>r.s.toLowerCase()===s.toLowerCase()).length;
-return `<div class="subject"><div class="subject-top"><b>${s}</b><small>${count} topics</small></div><div class="progress"><div class="bar" style="width:${Math.min(count*10,100)}%"></div></div></div>`;
-}).join("");
-document.getElementById("history").innerHTML=records.length?records.slice().reverse().map(r=>`<p><b>${r.s}</b><br>${r.t} — ${r.h} hours<br><small>${r.date}</small></p>`).join(""):"No study records yet.";
+
+function show(id){
+["dashboard","subjects","tracker","chapterPage"].forEach(x=>
+document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="subjects")renderSubjects();
+if(id==="tracker")renderHistory();
+updateDashboard();
 }
-render();
+
+function renderSubjects(){
+[1,2].forEach(group=>{
+let target=document.getElementById("group"+group);
+target.innerHTML="";
+subjects.filter(s=>s.group===group).forEach(s=>{
+let list=chapters[s.id]||[];
+let done=list.filter(c=>c.done).length;
+let percent=list.length?Math.round(done/list.length*100):0;
+target.innerHTML+=`
+<div class="subject">
+<div class="row">
+<strong>${s.name}</strong>
+<strong>${percent}%</strong>
+</div>
+<small>${done} / ${list.length} chapters completed</small>
+<div class="progress"><div style="width:${percent}%"></div></div>
+<button onclick="openSubject(${s.id})">Open Chapters</button>
+</div>`;
+});
+});
+}
+
+function openSubject(id){
+currentSubject=id;
+let s=subjects.find(x=>x.id===id);
+document.getElementById("subjectTitle").textContent=s.name;
+show("chapterPage");
+renderChapters();
+}
+
+function renderChapters(){
+let list=chapters[currentSubject]||[];
+let done=list.filter(c=>c.done).length;
+let percent=list.length?Math.round(done/list.length*100):0;
+document.getElementById("subjectBar").style.width=percent+"%";
+document.getElementById("subjectProgress").textContent=
+done+" of "+list.length+" chapters completed ("+percent+"%)";
+document.getElementById("chapterList").innerHTML=
+list.map((c,i)=>`
+<div class="chapter">
+<input type="checkbox" ${c.done?"checked":""} onchange="toggleChapter(${i},this.checked)">
+<span style="${c.done?'text-decoration:line-through;color:gray':''}">${escapeHTML(c.name)}</span>
+<button class="secondary" onclick="deleteChapter(${i})">Delete</button>
+</div>`).join("")||"No chapters added yet.";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function addChapter(){
+let name=document.getElementById("newChapter").value.trim();
+if(!name)return;
+if(!chapters[currentSubject])chapters[currentSubject]=[];
+chapters[currentSubject].push({name,done:false});
+document.getElementById("newChapter").value="";
+save();renderChapters();updateDashboard();
+}
+
+function toggleChapter(i,value){
+chapters[currentSubject][i].done=value;
+save();renderChapters();updateDashboard();
+}
+
+function deleteChapter(i){
+if(!confirm("Delete this chapter?"))return;
+chapters[currentSubject].splice(i,1);
+save();renderChapters();updateDashboard();
+}
+
+function saveStudy(){
+let date=document.getElementById("studyDate").value;
+let hours=Number(document.getElementById("hours").value);
+let note=document.getElementById("studyNote").value.trim();
+if(!date||!Number.isFinite(hours)||hours<0||hours>24){
+alert("Enter a valid date and study hours.");return;
+}
+logs[date]={hours,note};
+save();
+document.getElementById("studyMessage").textContent="Study record saved!";
+updateDashboard();
+}
+
+function updateDashboard(){
+let all=Object.values(chapters).flat();
+let done=all.filter(c=>c.done).length;
+let total=all.length;
+let percent=total?Math.round(done/total*100):0;
+document.getElementById("overall").textContent=percent+"%";
+document.getElementById("completed").textContent=done;
+document.getElementById("total").textContent=total;
+document.getElementById("overallbar").style.width=percent+"%";
+document.getElementById("days").textContent=Object.keys(logs).length;
+
+let today=new Date().toLocaleDateString("en-CA");
+document.getElementById("studyDate").value=today;
+let hours=logs[today]?.hours||0;
+document.getElementById("hours").value=hours||"";
+document.getElementById("studyNote").value=logs[today]?.note||"";
+document.getElementById("dailybar").style.width=Math.min(hours/4*100,100)+"%";
+document.getElementById("dailyText").textContent=hours+" / 4 hours completed";
+}
+
+function renderHistory(){
+let entries=Object.entries(logs).sort((a,b)=>b[0].localeCompare(a[0]));
+document.getElementById("history").innerHTML=entries.map(([date,data])=>
+`<div class="subject"><strong>${date}</strong><p>${data.hours} study hours</p><small>${escapeHTML(data.note||"No notes")}</small></div>`
+).join("")||"No study records yet.";
+}
+
+updateDashboard();
 </script>
 </body>
 </html>
