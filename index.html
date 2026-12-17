@@ -371,5 +371,84 @@ document.getElementById("testDate").value=new Date().toISOString().slice(0,10);
 renderSubjects();
 updateDashboard();
 </script>
+
+<style>
+.v2box{background:#172338;padding:16px;border-radius:13px;margin:14px 0;border:1px solid #34445c}
+.v2box h3{margin-top:0}
+.v2number{font-size:27px;font-weight:bold;color:#86efac}
+.v2bar{height:10px;background:#34445c;border-radius:10px;overflow:hidden}
+.v2bar div{height:100%;background:#22c55e}
+</style>
+
+<section style="padding:15px;max-width:850px;margin:auto">
+<h2>🔥 Version 2.0 – Performance Centre</h2>
+
+<div class="v2box">
+<h3>Daily Study Streak</h3>
+<div class="v2number" id="v2streak">0 days</div>
+<p class="muted">Consecutive study days</p>
+</div>
+
+<div class="v2box">
+<h3>📅 Total Study Days</h3>
+<div class="v2number" id="v2days">0</div>
+</div>
+
+<div class="v2box">
+<h3>🎯 Daily Target – 4 Hours</h3>
+<div class="v2number" id="v2hours">0 / 4 hours</div>
+<div class="v2bar"><div id="v2bar" style="width:0%"></div></div>
+</div>
+
+<div class="v2box">
+<h3>📊 Weekly Performance</h3>
+<div id="v2weekly"></div>
+</div>
+</section>
+
+<script>
+(function(){
+const originalSave=window.save;
+function updateV2(){
+const records=JSON.parse(localStorage.getItem("caInterData")||"{}");
+const studies=records.studies||[];
+const today=new Date();
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hoursFor=date=>studies.filter(x=>x.date===date).reduce((a,x)=>a+Number(x.hours||0),0);
+const dates=[...new Set(studies.map(x=>x.date))].sort();
+let streak=0;
+let check=new Date(today);
+while(hoursFor(key(check))>0){
+streak++;
+check.setDate(check.getDate()-1);
+}
+document.getElementById("v2streak").textContent=streak+" days";
+document.getElementById("v2days").textContent=dates.length;
+const h=hoursFor(key(today));
+document.getElementById("v2hours").textContent=h+" / 4 hours";
+document.getElementById("v2bar").style.width=Math.min(h/4*100,100)+"%";
+let weekly="";
+for(let i=6;i>=0;i--){
+let d=new Date(today);
+d.setDate(d.getDate()-i);
+let date=key(d);
+let hours=hoursFor(date);
+weekly+=`<p>${d.toLocaleDateString("en-IN",{weekday:"short"})}: ${hours} hours</p><div class="v2bar"><div style="width:${Math.min(hours/4*100,100)}%"></div></div>`;
+}
+document.getElementById("v2weekly").innerHTML=weekly;
+}
+updateV2();
+window.addEventListener("storage",updateV2);
+if(typeof window.save==="function"){
+const oldSave=window.save;
+window.save=function(){oldSave();updateV2();};
+}
+document.querySelectorAll('nav button').forEach(btn=>{
+btn.addEventListener("click",()=>setTimeout(updateV2,100));
+});
+})();
+</script>
+</body>
+</html>
 </body>
 </html>
